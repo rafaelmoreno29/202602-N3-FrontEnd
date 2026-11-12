@@ -8,11 +8,12 @@ import { Desconto } from './desconto/desconto';
 import { FormPai } from './form-pai/form-pai';
 import { FormReactive } from './form-reactive/form-reactive';
 import { FormDriven } from './form-driven/form-driven';
+import { ClienteApi } from './cliente-api/cliente-api';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: Home },
-  { path: 'cliente', component: Cliente },
+  { path: 'cliente', component: ClienteApi },
   { path: 'calculadora', component: Calculadora },
   { path: 'desconto', component: Desconto },
   {

@@ -16,6 +16,8 @@ import { Desconto } from './desconto/desconto';
 import { FormPai } from './form-pai/form-pai';
 import { FormDriven } from './form-driven/form-driven';
 import { FormReactive } from './form-reactive/form-reactive';
+import { ClienteApi } from './cliente-api/cliente-api';
+import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -30,7 +32,8 @@ import { FormReactive } from './form-reactive/form-reactive';
     Desconto,
     FormPai,
     FormDriven,
-    FormReactive
+    FormReactive,
+    ClienteApi
   ],
   imports: [
     BrowserModule,
@@ -39,11 +42,15 @@ import { FormReactive } from './form-reactive/form-reactive';
     NgbCarousel, NgbSlide,
     NgbNavContent, NgbNav, NgbNavItem, NgbNavItemRole,
     NgbNavLinkButton, NgbNavLinkBase, NgbNavOutlet,
-    FormsModule, ReactiveFormsModule
+    FormsModule, ReactiveFormsModule,
+
   ],
   providers: [
-    provideBrowserGlobalErrorListeners()
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient()
   ],
   bootstrap: [App]
 })
 export class AppModule { }
+
+
