@@ -17,4 +17,10 @@ export class ClienteService {
   deletarCliente(id: number) {
     return this.http.delete(environment.urlApi + 'cliente/' + id);
   }
+  inserirCliente(cliente: any) {
+    return this.http.post(environment.urlApi + 'cliente', cliente);
+  }
+  editarCliente(cliente: any) {
+    return this.http.put(environment.urlApi + 'cliente/' + cliente.id, cliente);
+  }
 }

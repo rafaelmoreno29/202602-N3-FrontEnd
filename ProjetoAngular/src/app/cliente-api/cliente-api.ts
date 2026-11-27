@@ -1,5 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { ClienteService } from '../services/cliente-service';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-cliente-api',
@@ -9,8 +11,59 @@ import { ClienteService } from '../services/cliente-service';
 })
 export class ClienteApi implements OnInit {
   clientes: any[] = [];
+  cliente: any = {};
 
-  constructor(private clienteService: ClienteService) { }
+  constructor(private clienteService: ClienteService,
+    private modalService: NgbModal,
+    private spinner: NgxSpinnerService
+  ) { }
+
+  editar(cliente: any, content: TemplateRef<any>) {
+    this.cliente = { ...cliente };
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+      (result) => {
+        this.spinner.show(); // Show loading spinner
+        this.clienteService.editarCliente(this.cliente).subscribe({
+          next: () => {
+            this.buscarClientes();
+            console.log(`Editado com sucesso: ${result}`);
+            this.spinner.hide();
+          },
+          error: (err: any) => {
+            console.error('Erro ao editar cliente:', err);
+            this.spinner.hide();
+          }
+        });
+
+      },
+      (reason) => {
+        console.log(`Dismissed ${reason}`);
+      },
+    );
+  }
+
+  open(content: TemplateRef<any>) {
+    this.modalService.open(content, { ariaLabelledBy: 'modal-basic-title' }).result.then(
+      (result) => {
+        this.spinner.show();
+        this.clienteService.inserirCliente(this.cliente).subscribe({
+          next: () => {
+            this.buscarClientes();
+            console.log(`Inserido com sucesso: ${result}`);
+            this.spinner.hide();
+          },
+          error: (err: any) => {
+            console.error('Erro ao inserir cliente:', err);
+            this.spinner.hide();
+          }
+        });
+
+      },
+      (reason) => {
+        console.log(`Dismissed ${reason}`);
+      },
+    );
+  }
 
   ngOnInit() {
     this.buscarClientes();

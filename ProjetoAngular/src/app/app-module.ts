@@ -18,6 +18,7 @@ import { FormDriven } from './form-driven/form-driven';
 import { FormReactive } from './form-reactive/form-reactive';
 import { ClienteApi } from './cliente-api/cliente-api';
 import { HttpClientModule, provideHttpClient } from '@angular/common/http';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 @NgModule({
   declarations: [
@@ -43,7 +44,7 @@ import { HttpClientModule, provideHttpClient } from '@angular/common/http';
     NgbNavContent, NgbNav, NgbNavItem, NgbNavItemRole,
     NgbNavLinkButton, NgbNavLinkBase, NgbNavOutlet,
     FormsModule, ReactiveFormsModule,
-
+    NgxSpinnerModule.forRoot({ type: 'ball-scale-multiple' })
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
